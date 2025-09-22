@@ -13,4 +13,10 @@ public class VacationLeaveRequest extends LeaveRequest {
     public void setDestination(String destination) {
         this.destination = destination;
     }
+
+    @Override
+    public boolean processRequest(){
+        System.out.println("Vacation leave request approved for destination: " + destination);
+        return true;
+    }
 }

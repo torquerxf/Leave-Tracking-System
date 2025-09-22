@@ -70,4 +70,10 @@ public class LeaveRequest {
         }
         
     }
+
+    // Method to process the leave request
+    public boolean processRequest(){
+        System.out.println("Processing generic leave request with ID: " + requestId);
+        return true;
+    }
 }

@@ -16,4 +16,24 @@ public class SickLeaveRequest extends LeaveRequest {
     public boolean getMedicalCertificateProvided() {
         return medicalCertificateProvided;
     }
+    public int getDuration() {
+        String[] startParts = getStartDate().split("-");
+        String[] endParts = getEndDate().split("-");
+
+        int startDay = Integer.parseInt(startParts[2]);
+        int endDay = Integer.parseInt(endParts[2]);
+
+        return endDay - startDay + 1; // Inclusive of both start and end days
+    }
+
+    @Override
+    public boolean processRequest(){
+        if (!medicalCertificateProvided && getDuration() > 2) {
+            System.out.println("Sick leave request denied due to lack of medical certificate for more than 2 days.");
+            return false;
+        } else {
+            System.out.println("Sick leave request approved.");
+            return true;
+        }
+    }
 }

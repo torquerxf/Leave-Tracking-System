@@ -13,4 +13,10 @@ public class MaternityLeaveRequest extends LeaveRequest {
     public void setExpectedDueDate(String expectedDueDate) {
         this.expectedDueDate = expectedDueDate;
     }
+
+    @Override
+    public boolean processRequest(){
+        System.out.println("Maternity leave request approved. Expected due date: " + expectedDueDate);
+        return true;
+    }
 }

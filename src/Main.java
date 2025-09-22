@@ -26,17 +26,30 @@ public class Main {
             String userInput = scanner.nextLine();
             
             if (userInput.equals("1")) {
-                System.out.println("Enter Employee ID:");
-                int empId = Integer.parseInt(scanner.nextLine());
-                System.out.println("Enter Employee Name:");
-                String empName = scanner.nextLine();
-                System.out.println("Enter Employee Department:");
-                String empDept = scanner.nextLine();
-                System.out.println("Enter Employee Email:");
-                String empEmail = scanner.nextLine();
-                Employee newEmp = new Employee(empId, empName, empDept, empEmail);
-                employees[empIdx++] = newEmp;
-                System.out.println("Employee created: " + newEmp);
+                try {
+                    System.out.println("Enter Employee ID:");
+                    int empId = Integer.parseInt(scanner.nextLine()); // can throw Number format Exception
+
+                    System.out.println("Enter Employee Name:");
+                    String empName = scanner.nextLine();
+
+                    System.out.println("Enter Employee Department:");
+                    String empDept = scanner.nextLine();
+
+                    System.out.println("Enter Employee Email:");
+                    String empEmail = scanner.nextLine();
+                    EmailValidator.validateEmail(empEmail); // can throw InvalidEmailException
+                    
+                    Employee newEmp = new Employee(empId, empName, empDept, empEmail);
+                    employees[empIdx++] = newEmp;
+                    System.out.println("Employee created: " + newEmp);
+                } catch (NumberFormatException nfe) {
+                    System.out.println("Invalid input. Employee ID must be an integer.");
+                    continue; // skip the rest of the loop and prompt again
+                } catch (InvalidEmailException iee) {
+                    System.err.println(iee.getMessage());
+                    continue; // skip the rest of the loop and prompt again
+                }
             } else if (userInput.equals("2")) {
                 System.out.println("Enter Employee ID for the request:");
                 int empId = Integer.parseInt(scanner.nextLine());
@@ -62,6 +75,7 @@ public class Main {
                 String reason = scanner.nextLine();
                 
                 LeaveRequest newReq = new LeaveRequest(reqId, reqEmp, startDate, endDate, reason);
+                requests[reqIdx++] = newReq;
                 System.out.println("Leave Request created: " + newReq);
             } else if (userInput.equals("3")) {
                 System.out.println("Enter Leave Request ID to check status:");
